@@ -7,7 +7,7 @@
 
 ## Overview
 
-The final project report (docs/Project_Report.pdf, 20 pages) includes the COMSATS logo, contents, requirement traceability, architecture/data-flow diagrams, implementation and security/reliability sections, 8 terminal-output screenshots from the 19 December 2026 verification runs, testing results, limitations and references.
+The project report (docs/Project_Report.pdf) includes the COMSATS logo, contents, requirement traceability, architecture/data-flow diagrams, implementation, VMware Ubuntu terminal screenshots, testing results, limitations and references.
 
 This Bash project automatically monitors a Linux system and generates timestamped health reports. It collects CPU, memory, disk, load-average, uptime, and process information; analyses a log file with `sed` and `awk`; stores readings in a CSV history file; calculates trends using Bash arrays; evaluates warning thresholds; and archives each report by year and month.
 
@@ -65,7 +65,7 @@ Cron_Based_Automated_Report_Generator/
 │   ├── architecture_diagram.png
 │   ├── data_flow_diagram.png
 │   ├── comsats_logo.jpg
-│   ├── screenshots/          (8 verification screenshots)
+│   ├── screenshots/          (8 VMware Ubuntu terminal screenshots)
 │   └── test_results.txt
 ├── sample_logs/
 │   ├── system.log
