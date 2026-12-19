@@ -1,0 +1,31 @@
+Running Cron-Based Automated Report Generator tests...
+
+PASS: Help option exits successfully
+PASS: Help text explains the log option
+PASS: Report generation exits successfully
+PASS: Latest report is created
+PASS: History CSV is created
+PASS: Known log line count is reported
+PASS: INFO count is correct
+PASS: WARNING count is correct
+PASS: ERROR count is correct
+PASS: CRITICAL count is correct
+PASS: HTTP 5xx count is correct
+PASS: Top client IP is identified
+PASS: Critical status is reported
+PASS: Timestamped report is archived
+PASS: Trend uses previous readings plus the current reading
+PASS: Current reading is appended to history
+PASS: Missing log does not crash the generator
+PASS: Missing log warning appears in the report
+PASS: Invalid threshold is rejected
+PASS: Retention deletes reports older than the limit
+PASS: Retention keeps recent reports
+PASS: Lock prevents overlapping runs
+PASS: Cron installation does not create duplicates
+PASS: Existing cron entry is preserved
+PASS: Updated hourly schedule is installed
+PASS: Cron removal deletes the project entry
+PASS: Cron removal preserves other entries
+
+Test summary: 27 passed, 0 failed.

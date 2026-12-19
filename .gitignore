@@ -1,0 +1,22 @@
+# Generated runtime output
+reports/*
+!reports/.gitkeep
+logs/*
+!logs/.gitkeep
+*.log
+!sample_logs/*.log
+!sample_output/*.log
+
+# Local configuration and secrets
+config/report.conf
+.env
+.env.*
+*.key
+*.pem
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*~

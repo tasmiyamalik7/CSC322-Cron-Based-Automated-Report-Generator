@@ -1,0 +1,17 @@
+# Cron-Based Automated Report Generator configuration
+# Copy this file to report.conf and edit the values if required.
+# Relative paths are resolved from the project directory.
+
+LOG_FILE=sample_logs/system.log
+OUTPUT_DIR=reports
+HISTORY_FILE=reports/history.csv
+DISK_PATH=/
+
+CPU_THRESHOLD=85
+MEMORY_THRESHOLD=90
+DISK_THRESHOLD=90
+ERROR_THRESHOLD=10
+
+RETENTION_DAYS=30
+TREND_POINTS=10
+CPU_SAMPLE_SECONDS=1

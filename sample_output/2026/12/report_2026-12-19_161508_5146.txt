@@ -1,0 +1,78 @@
+============================================================
+CRON-BASED AUTOMATED REPORT GENERATOR
+============================================================
+Generated: 2026-12-19 16:15:08 UTC
+Hostname: htch-runtime
+User: root
+Kernel: Linux 7.0.0-58-generic
+Overall status: WARNING
+
+SYSTEM METRICS
+------------------------------------------------------------
+CPU usage: 39.8%
+Memory usage: 91.4% (7307 MB used of 7997 MB; 690 MB available)
+Disk usage: 4% on / (266.3 MB used, 7.0 GB available)
+Load average: 2.31 (1 min), 1.47 (5 min), 0.76 (15 min)
+Uptime: 0 hours 20 minutes
+Running processes: 24
+
+TOP PROCESSES BY CPU
+------------------------------------------------------------
+PID      COMMAND                      %CPU     %MEM
+5170     python3                      80.0      0.1
+3847     MainThread                    4.4      3.2
+695      hatch                         3.9      4.3
+3811     MainThread                    1.7      0.8
+5146     bash                          0.8      0.0
+
+LOG ANALYSIS
+------------------------------------------------------------
+Log status: analysed: /home/hatch/workspace/os_project_cron_report/sample_logs/system.log
+Total lines analysed: 18
+INFO: 10
+WARNING: 4
+ERROR: 3
+CRITICAL/FATAL: 0
+DEBUG: 1
+Other lines: 0
+Error-level entries: 3
+HTTP status classes: 2xx=10, 3xx=0, 4xx=1, 5xx=2
+
+Top client IP addresses:
+  - 192.168.1.10 (5 requests)
+  - 192.168.1.13 (2 requests)
+  - 192.168.1.11 (2 requests)
+  - 192.168.1.16 (1 requests)
+  - 192.168.1.15 (1 requests)
+
+Most frequent error messages:
+  - ERROR <IP> database connection timeout status # (2 occurrences)
+  - ERROR <IP> permission denied for report export status # (1 occurrences)
+
+Recent error entries:
+  2026-12-17 09:05:31 ERROR 192.168.1.13 database connection timeout status 500
+  2026-12-17 09:08:45 ERROR 192.168.1.14 database connection timeout status 500
+  2026-12-17 09:12:04 ERROR 192.168.1.13 permission denied for report export status 403
+
+TREND ANALYSIS
+------------------------------------------------------------
+Trend points used: 2
+Average CPU (%): 36.5
+CPU trend: Increasing
+Average memory (%): 92.0
+Memory trend: Decreasing
+Average disk (%): 4.0
+Disk trend: Stable
+Average error count: 3.0
+Error trend: Stable
+
+Recent readings:
+  2026-12-19T16:15:06+0000  CPU  33.2%  Memory  92.6%  Disk   4.0%  Errors 3
+  2026-12-19T16:15:08+0000  CPU  39.8%  Memory  91.4%  Disk   4.0%  Errors 3
+
+ALERTS
+------------------------------------------------------------
+- Memory usage 91.4% is at or above the 90% threshold.
+
+History file: /home/hatch/workspace/os_project_cron_report/sample_output/history.csv
+Report archive: /home/hatch/workspace/os_project_cron_report/sample_output/2026/12/report_2026-12-19_161508_5146.txt

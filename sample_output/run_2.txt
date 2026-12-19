@@ -1,0 +1,5 @@
+Report generated successfully.
+Status: WARNING
+Report: /home/hatch/workspace/os_project_cron_report/sample_output/2026/12/report_2026-12-19_161508_5146.txt
+Summary CSV: /home/hatch/workspace/os_project_cron_report/sample_output/2026/12/report_2026-12-19_161508_5146.csv
+Latest report: /home/hatch/workspace/os_project_cron_report/sample_output/latest.txt

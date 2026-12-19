@@ -1,0 +1,2 @@
+timestamp,hostname,status,cpu_percent,memory_percent,disk_percent,load_1m,error_count,log_lines
+2026-12-19T16:15:16+0000,htch-runtime,WARNING,36.1,92.5,4,2.29,3,18

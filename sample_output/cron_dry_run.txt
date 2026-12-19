@@ -1,0 +1,2 @@
+Dry run - proposed crontab:
+* * * * * /bin/bash /home/hatch/workspace/os_project_cron_report/src/report_generator.sh --log /home/hatch/workspace/os_project_cron_report/sample_logs/system.log --output-dir /home/hatch/workspace/os_project_cron_report/reports >> /home/hatch/workspace/os_project_cron_report/logs/cron.log 2>&1 # CSC322_CRON_REPORT_GENERATOR
