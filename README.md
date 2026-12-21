@@ -3,7 +3,8 @@
 **Course:** CSC322 Operating Systems  
 **Project No.:** 34  
 **Group Members:** Tasmiya Malik (FA24-BCS-121) and Moomna Taskeen (FA24-BCS-050)  
-**Submitted to:** Ms. Manahil
+**Submitted to:** Ms. Manahil  
+**GitHub Repository:** https://github.com/tasmiyamalik7/CSC322-Cron-Based-Automated-Report-Generator
 
 ## Overview
 
@@ -12,24 +13,6 @@ The project report (docs/Project_Report.pdf) includes the COMSATS logo, contents
 This Bash project automatically monitors a Linux system and generates timestamped health reports. It collects CPU, memory, disk, load-average, uptime, and process information; analyses a log file with `sed` and `awk`; stores readings in a CSV history file; calculates trends using Bash arrays; evaluates warning thresholds; and archives each report by year and month.
 
 The report generator can be run manually for testing or scheduled with cron for automatic execution.
-
-## Screenshots
-
-### Manual report generation
-
-![Manual report generation](docs/screenshots/02_manual_run.png)
-
-### Log analysis
-
-![Log analysis](docs/screenshots/04_log_analysis.png)
-
-### Cron schedule
-
-![Cron schedule](docs/screenshots/06_cron_schedule.png)
-
-### System architecture
-
-![System architecture](docs/architecture_diagram.png)
 
 ## Features
 
@@ -204,3 +187,86 @@ The test suite uses temporary directories and a isolated test `crontab` command.
 4. Wait for the next minute and show the newly archived report.
 5. Display the entry with `crontab -l`.
 6. Change the schedule to hourly or remove it after the demonstration.
+
+## How It Works
+
+Every run of `src/report_generator.sh` follows the same pipeline:
+
+1. **Collect system metrics.** CPU usage is calculated from two `/proc/stat` samples taken one second apart, memory from `/proc/meminfo`, disk usage from `df`, and load average, uptime and process information from `/proc` and `ps`.
+2. **Analyse the log file.** `sed` and `awk` count severity levels (`INFO`, `WARNING`, `ERROR`, `CRITICAL/FATAL`, `DEBUG`), HTTP status classes (2xx–5xx), the top client IP addresses, and the most frequent and most recent error messages.
+3. **Record history.** One CSV row per run is appended to `reports/history.csv`, so readings accumulate over time.
+4. **Calculate trends.** The most recent readings (10 by default) are loaded into Bash arrays; the generator reports the average and whether each metric is rising, falling or stable.
+5. **Evaluate alerts.** CPU, memory, disk and error counts are compared with configurable thresholds. Breaches are written into the report as `WARNING`/`CRITICAL` alerts; the run still exits successfully so cron scheduling is never broken by a warning.
+6. **Archive the report.** A timestamped text report and a one-line CSV summary are stored under `reports/YYYY/MM/`, and `reports/latest.txt` always holds the newest report for quick viewing.
+7. **Apply retention.** Archived reports older than `RETENTION_DAYS` (30 by default) are deleted automatically.
+
+A lock file prevents two runs from overlapping — important when cron fires every minute and a run takes longer than expected. If the log file is missing, the generator still produces a metrics report and records a clear warning instead of crashing. The configuration file is parsed as plain `KEY=value` data and is never executed as shell code, so a bad config cannot run arbitrary commands.
+
+## Report Format
+
+Each archived report is plain text with clearly labelled sections:
+
+```text
+============================================================
+ Cron-Based Automated Report Generator
+ Generated: 2026-12-19 21:17:03
+ Host: tasmiya-VMware-Virtual-Platform
+============================================================
+SYSTEM METRICS
+  CPU usage      : 12.40%
+  Memory usage   : 46.15%  (used / total)
+  Disk usage (/) : 38%
+  Load average   : 0.21 0.18 0.12
+  Uptime         : ...
+  Processes      : ...
+LOG ANALYSIS (sample_logs/system.log)
+  INFO / WARNING / ERROR / CRITICAL / DEBUG counts
+  HTTP status classes, top client IPs, top errors
+TRENDS (last 10 readings)
+  CPU average and direction, memory average and direction, ...
+ALERTS
+  OK / WARNING / CRITICAL lines for every threshold checked
+============================================================
+```
+
+`reports/history.csv` keeps one row per run (timestamp, CPU, memory, disk, error count), which makes the readings easy to open in a spreadsheet or plot later.
+
+## Command-Line Options
+
+```text
+./src/report_generator.sh [--log FILE] [--config FILE] [--output-dir DIR]
+                          [--cpu-threshold N] [--memory-threshold N]
+                          [--disk-threshold N] [--error-threshold N]
+                          [--retention-days N] [--trend-points N] [--help]
+
+./src/install_cron.sh [--every-minutes N | --schedule "MIN HOUR DOM MON DOW"]
+                      [--show] [--dry-run] [--remove] [--help]
+```
+
+Command-line options override configuration-file values, which override the built-in defaults. `--dry-run` previews the exact crontab line without installing it.
+
+## Troubleshooting
+
+| Problem | Cause and fix |
+|---|---|
+| `Permission denied` when running a script | Scripts lost their execute bit after copying. Run `chmod +x src/*.sh tests/*.sh`. |
+| Cron job installed but no reports appear | Check `logs/cron.log` for errors; cron uses absolute paths, so re-run the installer if the project folder was moved. |
+| Report says the log file is missing | The `--log` path is wrong or the file was rotated. The metrics report is still generated; fix the path in the config or command. |
+| Exit code 3 | Another run is in progress and holds the lock. Wait for it to finish; overlapping runs are blocked on purpose. |
+| Threshold rejected as invalid | Thresholds must be numbers between 0 and 100 (error threshold: non-negative). Fix the config value. |
+| Old reports are not deleted | Retention only removes archived reports older than `RETENTION_DAYS`; `history.csv` is kept deliberately. |
+
+## Documentation
+
+- `docs/Project_Report.pdf` — the complete, well-structured project report: abstract, introduction, objectives and requirement traceability, system design with architecture and data-flow diagrams, implementation, security and error handling, running guide, results with VMware Ubuntu terminal screenshots, testing (27 automated checks), limitations, conclusion, the GitHub repository section, references and a command summary.
+- `docs/System_Design.pdf` — design document with diagrams.
+- `docs/screenshots/` — terminal screenshots from real runs in VMware Ubuntu.
+- `docs/test_results.txt` — recorded output of the automated test suite.
+
+## Authors
+
+- **Tasmiya Malik** — FA24-BCS-121
+- **Moomna Taskeen** — FA24-BCS-050
+
+COMSATS University Islamabad, Department of Computer Science, Class BCS-5A.  
+Course: CSC322 Operating Systems (Project 34), submitted to Ms. Manahil.
