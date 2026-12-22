@@ -265,8 +265,8 @@ Command-line options override configuration-file values, which override the buil
 
 ## Authors
 
-- **Tasmiya Malik** — FA24-BCS-121
-- **Moomna Taskeen** — FA24-BCS-050
+- **Tasmiya Malik** — FA24-BCS-121 ([@tasmiyamalik7](https://github.com/tasmiyamalik7))
+- **Moomna Taskeen** — FA24-BCS-050 ([@Moomna-taskeen](https://github.com/Moomna-taskeen))
 
 COMSATS University Islamabad, Department of Computer Science, Class BCS-5A.  
 Course: CSC322 Operating Systems (Project 34), submitted to Ms. Manahil.
